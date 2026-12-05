@@ -53,7 +53,7 @@ function QuestionRenderer({ question, value, onChange, error, disabled = false, 
                 </label>
               );
             })}
-            <p className="field-hint">The current response schema saves one selected option per question.</p>
+            <p className="field-hint">Selections can be made here, but the current response API cannot save MULTISELECT answers.</p>
           </div>
         );
       default:

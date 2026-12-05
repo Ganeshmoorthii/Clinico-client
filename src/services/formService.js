@@ -81,8 +81,8 @@ function responseRequest(answers) {
     .filter((answer) => answer.value !== '' && answer.value !== null && answer.value !== undefined
       && (!Array.isArray(answer.value) || answer.value.length > 0))
     .map((answer) => {
-      if (Array.isArray(answer.value) && answer.value.length > 1) {
-        throw new Error('This form includes a MULTISELECT answer with more than one choice. The current response schema supports only one lookup value per question.');
+      if (answer.questionType === 'MULTISELECT') {
+        throw new Error('MULTISELECT answers cannot be saved by the current response API and database schema.');
       }
 
       const value = Array.isArray(answer.value) ? answer.value[0] : answer.value;
